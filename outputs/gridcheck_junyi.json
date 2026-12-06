@@ -1,0 +1,64 @@
+{
+ "platform": "junyi",
+ "n_kc": 40,
+ "orig": {
+  "alpha_bounds": [
+   0.0001,
+   10.0
+  ],
+  "g_bounds": [
+   0.001,
+   10.0
+  ],
+  "status": {
+   "boundary": 5,
+   "extrap": 3,
+   "identifiable": 31,
+   "too_few_rows": 1
+  },
+  "share_identifiable": 0.775,
+  "n_alpha_at_upper": 0,
+  "n_alpha_at_lower": 0,
+  "n_alpha_flat": 0
+ },
+ "wide": {
+  "alpha_bounds": [
+   1e-06,
+   1000.0
+  ],
+  "g_bounds": [
+   1e-06,
+   100.0
+  ],
+  "status": {
+   "boundary": 3,
+   "extrap": 4,
+   "g_unreliable": 1,
+   "identifiable": 31,
+   "too_few_rows": 1
+  },
+  "share_identifiable": 0.775,
+  "n_alpha_at_upper": 0,
+  "n_alpha_at_lower": 0,
+  "n_alpha_flat": 0,
+  "alpha_upper_hat": {
+   "n": 0
+  },
+  "n_prev_upper_still_upper": 0,
+  "n_prev_lower_still_lower": 0,
+  "g_prev_lower": {
+   "n": 0
+  }
+ },
+ "transitions": {
+  "boundary -> boundary": 3,
+  "boundary -> extrap": 1,
+  "boundary -> g_unreliable": 1,
+  "extrap -> extrap": 3,
+  "identifiable -> identifiable": 31,
+  "too_few_rows -> too_few_rows": 1
+ },
+ "alpha_upper_detail": [],
+ "alpha_lower_detail": [],
+ "elapsed_s": 354.1
+}

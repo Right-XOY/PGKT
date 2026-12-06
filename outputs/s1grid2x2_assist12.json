@@ -1,0 +1,48 @@
+{
+ "platform": "assist12",
+ "n_kc": 196,
+ "A": {
+  "alpha_bounds": [
+   0.0001,
+   10.0
+  ],
+  "g_bounds": [
+   0.001,
+   10.0
+  ],
+  "status": {
+   "boundary": 65,
+   "extrap": 2,
+   "identifiable": 55,
+   "too_few_rows": 74
+  },
+  "n_alpha_at_upper": 30,
+  "n_alpha_at_lower": 4,
+  "share_identifiable": 0.28061224489795916,
+  "alpha_state_med": 1.0098705786454867,
+  "beta_state_med": 0.8298514979475257
+ },
+ "B": {
+  "alpha_bounds": [
+   1e-06,
+   1000.0
+  ],
+  "g_bounds": [
+   1e-06,
+   100.0
+  ],
+  "status": {
+   "boundary": 67,
+   "g_unreliable": 3,
+   "identifiable": 52,
+   "too_few_rows": 74
+  },
+  "n_alpha_at_upper": 0,
+  "n_alpha_at_lower": 4,
+  "share_identifiable": 0.2653061224489796,
+  "alpha_state_med": 0.7845978603564188,
+  "beta_state_med": 0.8250500479886558
+ },
+ "identifiable_delta": -3,
+ "elapsed_s": 105.2
+}

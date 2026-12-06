@@ -1,0 +1,8 @@
+{
+  "bkt_tau_grid_top_days": 2000.0,
+  "bkt_share_tau_at_top": 0.32065217391304346,
+  "bkt_n_kc_fitted": 184,
+  "hlr_half_life_median_days": 21.55409812927246,
+  "hlr_half_life_p90_days": 208.4096160888672,
+  "hlr_share_half_life_ge_365d": 0.04292462754606206
+}

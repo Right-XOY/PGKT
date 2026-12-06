@@ -1,0 +1,68 @@
+# PGKT main experiment config (overrides DEFAULTS in src/model/PGKT/config.py).
+
+data:
+  max_users: 30000
+  seed: 20261101
+  splits: [0.7, 0.1, 0.2]
+
+horizon:
+  n0_weight: 0.3
+  massed_minutes: 10.0
+  delta_quantiles: [0.25, 0.50, 0.75]
+
+curves:
+  config: B
+  hier: true
+  free_g: false
+
+s1:
+  outer_iters: 3
+  max_train_rows: 4000000
+  resid_refit: true
+  resid_level: global
+  resid_shrink: 1.0
+
+s2:
+  epochs: 8
+  lr: 0.001
+  batch_windows: 24
+  freeze_core_epochs: 2
+  max_train_users: 10000
+  max_windows_per_user: 2
+  cosine: true
+  lr_min: 0.0
+  core_lr_mult: 1.0
+
+backbone:
+  d_model: 96
+  nhead: 4
+  layers: 2
+  block: 256
+  context: 64
+  n_epochs: 8
+  batch_windows: 24
+  max_train_users: 10000
+  max_windows_per_user: 2
+  cosine: true
+  lr_min: 0.0
+
+baselines:
+  bkt_tau_grid: [0.5, 1, 2, 3, 5, 7, 14, 30, 60, 90, 180, 365, 730, 1500, 2000]
+  bkt_min_seqs: 15
+  das_min_train_rows: 2000
+  hlr_epochs: 30
+
+ident:
+  alpha_grid: 25
+  level: 0.8
+
+eval:
+  ece_bins: 10
+  n_boot: 2000
+  delta_bounds: [0.002, 0.0117]
+  min_cell_rows: 30
+  gce_noise_reps: 4
+
+probe:
+  max_rows: 300000
+  n_boot: 200

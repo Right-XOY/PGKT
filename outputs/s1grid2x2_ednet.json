@@ -1,0 +1,50 @@
+{
+ "platform": "ednet",
+ "n_kc": 187,
+ "A": {
+  "alpha_bounds": [
+   0.0001,
+   10.0
+  ],
+  "g_bounds": [
+   0.001,
+   10.0
+  ],
+  "status": {
+   "boundary": 125,
+   "extrap": 5,
+   "g_unreliable": 5,
+   "identifiable": 50,
+   "too_few_rows": 2
+  },
+  "n_alpha_at_upper": 72,
+  "n_alpha_at_lower": 19,
+  "share_identifiable": 0.26737967914438504,
+  "alpha_state_med": 1.4740197496335905,
+  "beta_state_med": 0.5762847080814186
+ },
+ "B": {
+  "alpha_bounds": [
+   1e-06,
+   1000.0
+  ],
+  "g_bounds": [
+   1e-06,
+   100.0
+  ],
+  "status": {
+   "boundary": 123,
+   "extrap": 5,
+   "g_unreliable": 7,
+   "identifiable": 50,
+   "too_few_rows": 2
+  },
+  "n_alpha_at_upper": 0,
+  "n_alpha_at_lower": 19,
+  "share_identifiable": 0.26737967914438504,
+  "alpha_state_med": 1.1804251102787942,
+  "beta_state_med": 0.5763770177707925
+ },
+ "identifiable_delta": 0,
+ "elapsed_s": 493.4
+}

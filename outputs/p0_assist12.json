@@ -1,0 +1,287 @@
+{
+  "platform": "assist12",
+  "config": {
+    "data": {
+      "max_users": 30000,
+      "seed": 20261101,
+      "splits": [
+        0.7,
+        0.1,
+        0.2
+      ]
+    },
+    "horizon": {
+      "n0_weight": 0.3,
+      "massed_minutes": 10.0,
+      "delta_quantiles": [
+        0.25,
+        0.5,
+        0.75
+      ]
+    },
+    "curves": {
+      "config": "B",
+      "alpha0": 0.5,
+      "beta0": 0.7,
+      "g_inf0": 1.0,
+      "alpha_bounds": [
+        0.0001,
+        10.0
+      ],
+      "hier": true,
+      "hier_sd_floor": 0.05,
+      "free_g": false
+    },
+    "s1": {
+      "outer_iters": 3,
+      "max_train_rows": 4000000,
+      "max_rows_per_kc": 60000,
+      "seed": 20261101,
+      "resid_refit": true,
+      "resid_level": "global",
+      "resid_shrink": 1.0
+    },
+    "s2": {
+      "epochs": 8,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_windows": 24,
+      "freeze_core_epochs": 2,
+      "max_train_users": 10000,
+      "max_windows_per_user": 2,
+      "grad_clip": 1.0,
+      "seed": 20261101,
+      "core_lr_mult": 1.0,
+      "cosine": true,
+      "lr_min": 0.0
+    },
+    "backbone": {
+      "d_model": 96,
+      "nhead": 4,
+      "layers": 2,
+      "dropout": 0.1,
+      "block": 256,
+      "context": 64,
+      "max_seq": 320,
+      "n_epochs": 8,
+      "lr": 0.001,
+      "batch_windows": 24,
+      "max_train_users": 10000,
+      "max_windows_per_user": 2,
+      "seed": 20261101,
+      "cosine": true,
+      "lr_min": 0.0
+    },
+    "baselines": {
+      "bkt_max_len": 100,
+      "bkt_max_seqs": 2000,
+      "bkt_tau_grid": [
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        7,
+        14,
+        30,
+        60,
+        90,
+        180,
+        365,
+        730,
+        1500,
+        2000
+      ],
+      "bkt_min_seqs": 15,
+      "das_windows_days": [
+        [
+          0.0,
+          0.041666666666666664
+        ],
+        [
+          0.041666666666666664,
+          0.20833333333333334
+        ],
+        [
+          0.20833333333333334,
+          0.5
+        ],
+        [
+          0.5,
+          1.0
+        ],
+        [
+          1.0,
+          2.0
+        ],
+        [
+          2.0,
+          4.0
+        ],
+        [
+          4.0,
+          7.0
+        ],
+        [
+          7.0,
+          14.0
+        ],
+        [
+          14.0,
+          30.0
+        ],
+        [
+          30.0,
+          60.0
+        ],
+        [
+          60.0,
+          120.0
+        ],
+        [
+          120.0,
+          3650.0
+        ]
+      ],
+      "das_min_train_rows": 2000,
+      "hlr_epochs": 30,
+      "hlr_lr": 0.02,
+      "hlr_batch": 65536,
+      "hlr_max_train_rows": 3000000,
+      "min_train_rows": 2000
+    },
+    "ident": {
+      "alpha_grid": 25,
+      "level": 0.8,
+      "min_rows": 500,
+      "support_q": 0.95,
+      "g_width_rel_max": 2.0
+    },
+    "eval": {
+      "ece_bins": 10,
+      "n_boot": 2000,
+      "delta_bounds": [
+        0.002,
+        0.0117
+      ],
+      "min_cell_rows": 30,
+      "gce_noise_reps": 4
+    },
+    "probe": {
+      "ridge_alpha": 1.0,
+      "max_rows": 300000,
+      "n_boot": 200,
+      "seed": 20261101
+    }
+  },
+  "bundle": {
+    "n_rows": 1996220,
+    "n_users": 18892,
+    "n_kc": 196,
+    "n0_rows": 269845,
+    "share_train": 0.6955556000841591,
+    "n_bucket_share": {
+      "N1": 0.10610604041638697,
+      "N2": 0.16222109787498373,
+      "N3": 0.28613729949604755,
+      "N4": 0.3103575758182966
+    },
+    "delta_bucket_share_among_n_pos": {
+      "<=1d": 0.256705524581855,
+      "1-7d": 0.24342393744117008,
+      "7-30d": 0.2474195930779813,
+      ">30d": 0.25245094489899356
+    },
+    "delta_edges_days": [
+      0.0002662037037037037,
+      0.0007175925925925927,
+      0.003368055555555555
+    ],
+    "median_gap_min": 1.0333333333333334,
+    "y_rate": 0.6974982717335765,
+    "calibration": {
+      "rule": "zero_practice_events",
+      "cold_rows": 269845,
+      "cold_row_share": 0.1351779863942852,
+      "applied": true,
+      "train_pool_rows": 187305,
+      "item_cold_cover_share": 0.5433406769477268,
+      "n_items": 49930,
+      "u_ability_mean": 0.6256686636006955,
+      "u_ability_old_mean": 0.6918748293377576
+    }
+  },
+  "p0a_boundary": {
+    "history": [
+      {
+        "outer": 1,
+        "loss": 0.5739751092481037,
+        "n_fitted": 172,
+        "alpha_median": 0.527412097434258,
+        "beta_median": 0.7728861426622154
+      },
+      {
+        "outer": 2,
+        "loss": 0.5739626946362806,
+        "n_fitted": 172,
+        "alpha_median": 0.5169424121747846,
+        "beta_median": 0.8116975549650961
+      },
+      {
+        "outer": 3,
+        "loss": 0.5739568413865799,
+        "n_fitted": 172,
+        "alpha_median": 0.5009006942555358,
+        "beta_median": 0.8530887754575258
+      }
+    ],
+    "g_inf_median": 0.44018402035349735,
+    "g_inf_q25": 0.2576466775066712,
+    "g_inf_q75": 0.816759764242809,
+    "share_g_at_lower": 0.0,
+    "share_g_at_upper": 0.0,
+    "alpha_median": 0.4615378689399653,
+    "share_alpha_at_lower": 0.0,
+    "share_alpha_at_upper": 0.01020408163265306,
+    "beta_median": 0.8742394775991268,
+    "n_train_users": 13158,
+    "n_rows": 1306386
+  },
+  "p0c_channel": {
+    "T1_gain_share_n3": 0.3127462192464032,
+    "T2_share_g_above_floor": 1.0,
+    "T2_share_log_n_positive": 0.563953488372093,
+    "T3_dnll_A3_minus_A1_n3": 0.030890967732853936,
+    "T3_mode": "s2_joint",
+    "T3_s1_only_dnll_A3_minus_A1_n3": 0.03985310686040344,
+    "T3_delta": 0.0032212195598633198,
+    "T3_delta_source": "pre_registered",
+    "T4_at_bound_share": 0.01020408163265306,
+    "outcome": "healthy",
+    "note": "fit_collapse：T1 低且真实 log n 方向为正，按实现问题处理；true_no_effect：T1 低且真实方向也接近 0，该平台不进入 C1"
+  },
+  "delta_bound": {
+    "platform": "assist12",
+    "split": "val",
+    "bucket": "N3",
+    "n_rows": 13037,
+    "delta": 0.0032212195598633198,
+    "nll_bkt_f": 0.5657439429038599,
+    "nll_seq_cov": 0.5496378451045433,
+    "gap": 0.0161060977993166,
+    "raw_delta": 0.0032212195598633198,
+    "clip": [
+      0.002,
+      0.0117
+    ],
+    "clipped": false
+  },
+  "negative": {
+    "bkt_tau_grid_top_days": 2000.0,
+    "bkt_share_tau_at_top": 0.32065217391304346,
+    "bkt_n_kc_fitted": 184,
+    "hlr_half_life_median_days": 21.55409812927246,
+    "hlr_half_life_p90_days": 208.4096160888672,
+    "hlr_share_half_life_ge_365d": 0.04292462754606206
+  }
+}
