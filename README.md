@@ -11,6 +11,7 @@ experimental results for the PGKT study.
 |---|---|
 | PGKT model, baselines, experiments, evaluation | `src/model/PGKT/` |
 | Core panel / sequence / BKT / fixed-form utilities | `src/model/core/` |
+| ETL: raw logs → processed events / graph / sequences | `src/etl/` |
 | Path, configuration, and logging helpers | `src/common.py` |
 | Main configuration | `config/model.yaml` |
 | Processed-data description | `data/README.md` |
@@ -21,7 +22,6 @@ experimental results for the PGKT study.
 
 - Raw and processed datasets (Junyi, EdNet-KT3, ASSISTments 2012-2013). They are
   third-party data with their own licences and cannot be redistributed here.
-- The ETL pipeline that converts raw logs into processed events/graph/sequences.
 - Prediction caches (`outputs/cache/`) and run logs. They are large, disposable, and
   regenerated automatically.
 - Figures and plotting scripts.
@@ -47,6 +47,11 @@ supplementary/
 ├── outputs/                      # final result JSON files (flat)
 └── src/
     ├── common.py                 # paths, dataset registry, logging
+    ├── etl/                      # raw logs -> processed artifacts
+    │   ├── __main__.py           # CLI: python -m src.etl
+    │   ├── common.py             # paths, event schema, parquet helpers
+    │   ├── junyi.py / assist12.py / ednet.py
+    │   └── sequences.py
     └── model/
         ├── PGKT/                 # main method + baselines + exp_p0 / exp_m1 ... exp_m7
         └── core/                 # panel.py, dataset.py, bkt.py, forms.py, loaders.py
@@ -81,10 +86,10 @@ On Linux/macOS use `source .venv/bin/activate` instead.
 
 ## 4. Data
 
-Processed data are **not** included in this repository. [`data/README.md`](data/README.md)
+Processed data and raw data are **not** included in this repository. [`data/README.md`](data/README.md)
 documents the expected layout (approximately 2.38 GB, 201 files) and the semantics of
-each file. Raw data and the ETL that generated the processed artifacts are also not
-included. The expected layout is:
+each file. The ETL that generates the processed artifacts is included under `src/etl/`.
+The expected layout is:
 
 ```text
 data/processed/
@@ -113,6 +118,34 @@ $env:PGKT_PROCESSED_DIR = "D:\path\to\processed"
 
 The configuration and output directories are resolved relative to the repository root, so
 no other path configuration is required.
+
+### Building processed data with the ETL
+
+Place raw datasets under `data/raw/` (or set `PGKT_RAW_DIR`):
+
+```text
+data/raw/
+├── junyi/logs/junyi_ProblemLog_original.csv
+├── junyi/exercises/junyi_Exercise_table.csv
+├── assist12/logs/assistments_2012_2013.csv
+├── ednet/kt3/u*.csv
+└── ednet/contents/questions.csv
+```
+
+Then run from the repository root:
+
+```powershell
+python -m src.etl junyi
+python -m src.etl assist12
+python -m src.etl ednet
+python -m src.etl seq --dataset junyi
+python -m src.etl seq --dataset assist12
+python -m src.etl seq --dataset ednet_kt3
+```
+
+Or run everything with `python -m src.etl all`. Outputs are written to `data/processed/`
+(`PGKT_PROCESSED_DIR` overrides the target directory); manifests are stored under
+`data/processed/_meta/`.
 
 ---
 

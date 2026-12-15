@@ -2,8 +2,9 @@
 
 This document describes the precomputed `processed` artifacts required by the PGKT code.
 The data themselves are **not** included in this package (expected size approximately
-2.38 GB, 201 files). Raw datasets and the raw-data ETL are also not included. The expected
-layout is:
+2.38 GB, 201 files). Raw datasets are also not included; the ETL that builds these
+artifacts from raw logs is in `src/etl/` (run `python -m src.etl all` from the repository
+root after placing raw data under `data/raw/`). The expected layout is:
 
 ```text
 data/processed/
